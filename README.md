@@ -1,6 +1,6 @@
-# DaDa DoT — public release v0.1
+# DaDa DoT — public release v0.2
 
-Offline, reproducible research components from the DaDa & Cyrus project. This release contains selected code, not the private operating system, account, agent memories, or the private production dashboard. Nothing connects to a broker or executes orders.
+Offline, reproducible research components from the DaDa & Cyrus project. This release contains selected code, not the private operating system, account, agent memories, or the private production dashboard. The core and demonstration are offline; the optional DEMO quote-only reference requires separate user-owned configuration. Nothing executes orders.
 
 ## Included and tested
 - `memory_core/`: exact MIT-licensed public DaDa Memory Core v0.1 files, including its original copyright and 10 tests.
@@ -10,6 +10,8 @@ Offline, reproducible research components from the DaDa & Cyrus project. This re
 - `metrics/` volatility regime and aligned intermarket metrics extracted from the independent specialist contracts. Their outputs are descriptive, not trade recommendations.
 - `specialists/`: PAMS, MSL, VRM and IMA synthetic-only contract templates, new public example cards, and tests for each role. No original knowledge manifests or memories included.
 - `gpt/`: proposed configuration and compact knowledge guide for a research-focused custom GPT. No live data or external actions.
+- `live_quotes/`: generalized optional read-only DEMO FIX quote collector and owner-private snapshot relay reference; no deployed secrets or account identity.
+- Public synthetic dashboard: https://dadadot-public-research-20270101.bluesardine512.chatgpt.site
 - Related already-public project: [DaDa Memory Core](https://github.com/haxacyrus83/dada-memory-core).
 
 ## Run (Python 3.10+)

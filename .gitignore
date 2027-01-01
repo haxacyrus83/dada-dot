@@ -18,3 +18,9 @@ __pycache__/
 private/
 raw/
 archive/
+
+live_quotes/*.secret*
+live_quotes/snapshot.json
+live_quotes/quotes*.jsonl
+live_quotes/relay_status.json
+live_quotes/*.tmp

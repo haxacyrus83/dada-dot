@@ -1,0 +1,15 @@
+# Optional DEMO quote observation service
+This reference is separate from the offline core and public dashboard. It is an opt-in, read-only Spotware cTrader DEMO FIX Price client and snapshot relay. It will not connect to a real account, a Trade session, or send an order. No account data, private deployment identity, access tokens, actual prices, site URL, or user journals are included. The published code is generalized and its offline self-tests were run; your deployment must independently verify its live data, permissions, market hours and provider terms.
+
+## Setup
+- Use Python 3.10+ and a dedicated non-root service account. Obtain your own DEMO account settings from cTrader **Settings → FIX API → Price connection**. This implementation deliberately restricts transport to the official Spotware DEMO TLS price endpoint. Do not edit the restrictions to connect to a live account.
+- Set `DADADOT_DEMO_ACCOUNT` to your own numeric DEMO account ID, then `python3 fix_price.py configure` and enter the DEMO account password privately at the terminal. The file `quote.secret` is user-owned mode 0600; never commit or send it to a Site.
+- Offline tests: `python3 -B fix_price.py selftest`, `python3 -B fix_stream.py --selftest`, `python3 -B quote_relay.py selftest`.
+- After confirming the exact account and scope, use `python3 -B fix_price.py probe` and `python3 -B fix_stream.py --seconds 30`. The latter verifies the account's instrument catalogue before subscribing. Missing or mismatched symbols fail closed. DXY is not substituted with a related fund, index proxy, or invented price.
+- The collector maintains an atomic local `snapshot.json` and bounded two-file quote log. Use a user-owned service manager for persistence. Initial snapshots and stale observations are distinguished from actual observed price changes. FIX message sending time is not an exchange execution timestamp.
+- The optional relay sends sanitized snapshots at a 10-second interval, backoffs on failures, and stops on authorization rejection. It does not relay authentication credentials, trades, positions or execution instructions. Set `DADADOT_PRIVATE_SITE_ORIGIN` to your own **owner-private** authorized ChatGPT Site origin, with a compatible POST `/api/snapshot` endpoint. Never send real quotes to a public demo or share credentials with an unauthorized recipient. Configure your *Site's* scoped service token via `python3 quote_relay.py configure` (hidden prompt); it is distinct from your cTrader password. Test once before running persistently. Do not publish broker market data without appropriate rights.
+- The public dashboard intentionally uses its own bundled synthetic fixture, not this source.
+- No persistent GPT process, automatic orders, analysis signals, or strategy performance is implied by market-data collection.
+
+The live stream requires the provider's market-data permission and availability. On holidays or closed markets, the service may receive only initial snapshots; treat them as unverified, not fresh tradeable prices.
+
