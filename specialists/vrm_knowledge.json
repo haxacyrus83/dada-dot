@@ -1,0 +1,18 @@
+{
+  "version": "VRM-PUBLIC-DEMO-1",
+  "cards": [
+    {
+      "id": "VRM-EXAMPLE-001",
+      "status": "REFERENCE_REVIEW_REQUIRED",
+      "not_order": true,
+      "sources": [
+        "Public synthetic educational fixture"
+      ],
+      "source_ids": [
+        "PUBLIC-DEMO"
+      ],
+      "description": "Volatility does not establish direction."
+    }
+  ],
+  "data": "SYNTHETIC_OFFLINE_FIXTURE"
+}

@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c111b; --panel: #151f30; --edge: #27374d;
+  --text: #e8f0fc; --muted: #9fb3d0; --accent: #73d5e0;
+  --amber: #ffcd73; --blue: #83b7ff;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+main { max-width: 1280px; margin: auto; padding: 28px clamp(16px, 4vw, 48px); }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.brand { display: flex; gap: 15px; align-items: center; }
+.logo { display: grid; place-items: center; font-size: 30px; font-weight: 850; color: var(--bg); background: var(--accent); width: 52px; height: 52px; border-radius: 16px; }
+h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -.03em; }
+header p { color: var(--muted); margin: 2px 0; }
+.badge { color: var(--amber); border: 1px solid #735c37; border-radius: 24px; padding: 6px 12px; font-size: .8rem; font-weight: 750; }
+.notice { border: 1px solid #77613c; background: #2b261c; padding: 14px; border-radius: 12px; color: var(--amber); margin: 28px 0 12px; }
+#status, .muted, #step-label { color: var(--muted); }
+section { margin-top: 30px; }
+.heading { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: baseline; }
+h2 { font-size: 1.24rem; margin: 0 0 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+button { background: #202e44; color: var(--text); border: 1px solid #455779; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+button:hover:not(:disabled) { background: #304568; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:disabled { opacity: .43; cursor: default; }
+.cards, .markets, .architecture { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.cards article, .markets article, .architecture article { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; }
+.cards h3, .markets h3, .architecture h3 { margin: 0; font-size: 1rem; }
+.cards p { font-size: 1.5rem; font-weight: 720; margin: 2px 0; color: var(--accent); }
+.markets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.markets .value { font-size: 1.4rem; font-weight: 720; margin: 6px 0; }
+.markets .state { border: 1px solid var(--edge); border-radius: 7px; color: var(--blue); font-size: .76rem; padding: 2px 6px; display: inline-block; margin: 6px 0 0; }
+.markets small { color: var(--muted); display: block; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
+table { width: 100%; background: var(--panel); border-collapse: collapse; min-width: 540px; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--edge); }
+th { color: var(--muted); font-weight: 650; }
+tbody tr:last-child td { border-bottom: none; }
+.architecture article span { font-size: .8rem; color: var(--accent); }
+.architecture article p { color: var(--muted); margin-bottom: 0; }
+footer { margin-top: 38px; padding: 18px 0; color: var(--muted); border-top: 1px solid var(--edge); font-size: .83rem; }

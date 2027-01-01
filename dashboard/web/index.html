@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>DaDa DoT · Research Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><div class="logo">D</div><div><h1>DaDa DoT</h1><p>Research dashboard · Public demo</p></div></div>
+      <span class="badge">OFFLINE / SYNTHETIC</span>
+    </header>
+    <aside class="notice"><strong>Demonstration only.</strong> All values are invented teaching fixtures, not real prices, live market data or actual performance. No account connection or order access.</aside>
+    <div id="status" role="status">Loading bundled sample…</div>
+    <section aria-labelledby="sample-heading">
+      <div class="heading"><h2 id="sample-heading">Virtual research snapshot</h2><span id="step-label">No fixture loaded</span></div>
+      <div class="controls"><button id="prev" type="button" disabled>Previous</button><button id="next" type="button" disabled>Next sample</button><button id="reset" type="button" disabled>Reset</button></div>
+      <div class="cards" id="summary"></div>
+    </section>
+    <section aria-labelledby="markets-heading">
+      <h2 id="markets-heading">Nine illustrative instruments</h2>
+      <p class="muted">Normalized synthetic index values; not actual market quotes or recommendations.</p>
+      <div class="markets" id="markets"></div>
+    </section>
+    <section aria-labelledby="roles-heading">
+      <h2 id="roles-heading">Specialist roles</h2><p class="muted">All results are placeholder examples. Role identity, independent evidence and abstentions are separated.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>WAIT</th><th>Hypotheses</th><th>Resolved</th><th>Uncertain</th></tr></thead>
+          <tbody id="roles"></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="architecture-heading">
+      <h2 id="architecture-heading">Research architecture</h2>
+      <div class="architecture">
+        <article><span>01</span><h3>Frozen evidence</h3><p>Capture and hash a common packet at a cutoff.</p></article>
+        <article><span>02</span><h3>Independent review</h3><p>Separate specialist decisions, including WAIT and no response.</p></article>
+        <article><span>03</span><h3>Offline evaluation</h3><p>Distinguish observed outcomes from uncertainty and preserve provenance.</p></article>
+        <article><span>04</span><h3>Research memory</h3><p>Review evidence and lessons without overwriting original decisions.</p></article>
+      </div>
+    </section>
+    <footer>DaDa DoT · Educational software demonstration. No network data collection, sign-in, tracking, live signals or trading.</footer>
+  </main>
+  <noscript><p>JavaScript is required to render the bundled synthetic sample.</p></noscript>
+</body>
+</html>

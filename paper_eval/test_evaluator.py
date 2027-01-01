@@ -1,0 +1,32 @@
+import unittest
+from evaluator import *
+T=datetime(2026,1,1,tzinfo=timezone.utc)
+def q(sec,bid,ask,quality='SYNTHETIC_TEST_ONLY'):return Quote('EURUSD',T+timedelta(seconds=sec),D(bid),D(ask),quality)
+def plan(side='BUY',kind='MARKET',level=None,available=T):return Plan('DADA','EURUSD',side,kind,available,T+timedelta(seconds=30),D('99') if side=='BUY' else D('105'),D('105') if side=='BUY' else D('99'),D(level) if level else None)
+R=Risk(D(10000),D('.0025'),D('.01'),D('.005'),D('.015'),D('.05'),True)
+I=Instrument('EURUSD',D(1),D(1),D(1),D('.1'),D('.1'),D('.1'))
+def sim(p,qs,i=I,r=R,**kw):return evaluator(p,qs,i,r,test_mode=True,**kw)
+class Test(unittest.TestCase):
+ def test_unapproved(self):self.assertEqual(sim(plan(),[],r=Risk(D(10000),D('.0025'),D('.01'),D('.005'),D('.015'),D('.05')) )['status'],'RISK_UNAPPROVED')
+ def test_unknown_cost(self):self.assertEqual(sim(plan(),[],i=None)['status'],'COST_UNKNOWN')
+ def test_buy_spread_not_double(self):
+  x=sim(plan(),[q(1,'100','101'),q(2,'105','106')]);self.assertEqual(x['status'],'CLOSED');self.assertEqual(x['entry'],'101.1');self.assertEqual(x['exit'],'104.9')
+  self.assertEqual(D(x['net_pnl']),D(x['quantity'])*D('3.5'))
+ def test_sell(self):
+  x=sim(plan('SELL'),[q(1,'103','104'),q(2,'98','99')]);self.assertEqual((x['entry'],x['exit']),('102.9','99.1'));self.assertEqual(D(x['net_pnl']),D(x['quantity'])*D('3.5'))
+ def test_gap(self):self.assertEqual(sim(plan(),[q(1,'100','101'),q(25,'105','106')])['status'],'UNCERTAIN')
+ def test_reversed(self):self.assertEqual(sim(plan(),[q(2,'100','101'),q(1,'101','102')])['status'],'DATA_UNSUITABLE')
+ def test_future_only(self):self.assertEqual(sim(plan(),[q(0,'99','100'),q(1,'100','101'),q(2,'105','106')])['entry'],'101.1')
+ def test_late_consensus(self):self.assertEqual(sim(plan(available=T+timedelta(seconds=2)),[q(1,'100','101'),q(2,'100','101'),q(3,'102','103'),q(4,'105','106')])['entry'],'103.1')
+ def test_expired_unfilled(self):self.assertEqual(sim(plan('BUY','LIMIT','100'),[q(1,'101','102'),q(11,'101','102'),q(21,'101','102'),q(31,'101','102')])['status'],'EXPIRED')
+ def test_buy_limit(self):self.assertEqual(sim(plan('BUY','LIMIT','102'),[q(1,'101','102'),q(2,'105','106')])['entry'],'102')
+ def test_sell_limit(self):self.assertEqual(sim(plan('SELL','LIMIT','103'),[q(1,'103','104'),q(2,'98','99')])['entry'],'103')
+ def test_sell_stop(self):self.assertEqual(sim(plan('SELL','STOP','103'),[q(1,'104','105'),q(2,'102','103'),q(3,'98','99')])['entry'],'101.9')
+ def test_buy_stop(self):self.assertEqual(sim(plan('BUY','STOP','102'),[q(1,'100','101'),q(2,'101','102'),q(3,'105','106')])['entry'],'102.1')
+ def test_risk_halt(self):self.assertEqual(sim(plan(),[],daily_loss=D('.015'))['status'],'RISK_HALTED')
+ def test_risk_group(self):self.assertEqual(sim(plan(),[],group_risk=D(50))['status'],'RISK_HALTED')
+ def test_data_quality(self):self.assertEqual(sim(plan(),[q(1,'100','101','M5_OHLC')])['status'],'DATA_UNSUITABLE')
+ def test_no_fixture_in_result(self):self.assertEqual(aggregate([sim(plan(),[q(1,'100','101'),q(2,'105','106')])])['closed'],0)
+ def test_open_gap_no_exit(self):self.assertEqual(sim(plan(),[q(1,'100','101')])['status'],'OPEN')
+ def test_empty(self):self.assertEqual(aggregate([])['profit_factor_status'],'NO_TRADES')
+if __name__=='__main__':unittest.main(verbosity=2)

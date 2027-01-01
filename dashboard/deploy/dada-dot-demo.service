@@ -1,0 +1,23 @@
+# Example only: adjust the paths and user to your server before installing.
+[Unit]
+Description=DaDa DoT offline public demonstration
+After=network.target
+
+[Service]
+Type=simple
+User=dada-demo
+Group=dada-demo
+WorkingDirectory=/opt/dada-dot/dashboard
+ExecStart=/usr/bin/python3 -B /opt/dada-dot/dashboard/server.py --bind 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+RestrictSUIDSGID=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

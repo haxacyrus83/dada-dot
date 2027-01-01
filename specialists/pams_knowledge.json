@@ -1,0 +1,18 @@
+{
+  "version": "PAMS-PUBLIC-DEMO-1",
+  "cards": [
+    {
+      "id": "PAMS-EXAMPLE-001",
+      "status": "REFERENCE_REVIEW_REQUIRED",
+      "not_order": true,
+      "sources": [
+        "Public synthetic educational fixture"
+      ],
+      "source_ids": [
+        "PUBLIC-DEMO"
+      ],
+      "description": "Study structure with closed-bar evidence."
+    }
+  ],
+  "data": "SYNTHETIC_OFFLINE_FIXTURE"
+}

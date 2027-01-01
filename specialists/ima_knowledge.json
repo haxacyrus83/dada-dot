@@ -1,0 +1,18 @@
+{
+  "version": "IMA-PUBLIC-DEMO-1",
+  "cards": [
+    {
+      "id": "IMA-EXAMPLE-001",
+      "status": "REFERENCE_REVIEW_REQUIRED",
+      "not_order": true,
+      "sources": [
+        "Public synthetic educational fixture"
+      ],
+      "source_ids": [
+        "PUBLIC-DEMO"
+      ],
+      "description": "Correlation does not establish causation."
+    }
+  ],
+  "data": "SYNTHETIC_OFFLINE_FIXTURE"
+}

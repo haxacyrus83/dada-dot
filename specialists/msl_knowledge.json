@@ -1,0 +1,18 @@
+{
+  "version": "MSL-PUBLIC-DEMO-1",
+  "cards": [
+    {
+      "id": "MSL-EXAMPLE-001",
+      "status": "REFERENCE_REVIEW_REQUIRED",
+      "not_order": true,
+      "sources": [
+        "Public synthetic educational fixture"
+      ],
+      "source_ids": [
+        "PUBLIC-DEMO"
+      ],
+      "description": "Observed spread is not order-book depth."
+    }
+  ],
+  "data": "SYNTHETIC_OFFLINE_FIXTURE"
+}

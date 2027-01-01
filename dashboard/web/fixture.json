@@ -1,0 +1,391 @@
+{
+  "mode": "SYNTHETIC_OFFLINE",
+  "order_access": false,
+  "source": "deterministic invented normalized index fixtures; no market feed",
+  "snapshots": [
+    {
+      "step": 1,
+      "markets": [
+        {
+          "symbol": "EURUSD",
+          "index": 99.1,
+          "change": 0.0,
+          "status": "EXCLUDED"
+        },
+        {
+          "symbol": "XAUUSD",
+          "index": 99.8,
+          "change": 0.0,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "BTCUSD",
+          "index": 100.5,
+          "change": 0.0,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US30",
+          "index": 99.3,
+          "change": 0.0,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US500",
+          "index": 100.0,
+          "change": 0.0,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "NAS100",
+          "index": 100.7,
+          "change": 0.0,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "BRENT",
+          "index": 99.5,
+          "change": 0.0,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "WTI",
+          "index": 100.2,
+          "change": 0.0,
+          "status": "EXCLUDED"
+        },
+        {
+          "symbol": "DXY",
+          "index": 100.9,
+          "change": 0.0,
+          "status": "REFERENCE"
+        }
+      ],
+      "roles": [
+        {
+          "role": "DaDa",
+          "wait": 9,
+          "hypotheses": 0,
+          "resolved": 0,
+          "uncertain": 0
+        },
+        {
+          "role": "PAMS",
+          "wait": 8,
+          "hypotheses": 1,
+          "resolved": 0,
+          "uncertain": 1
+        },
+        {
+          "role": "MSL",
+          "wait": 7,
+          "hypotheses": 2,
+          "resolved": 1,
+          "uncertain": 0
+        },
+        {
+          "role": "VRM",
+          "wait": 9,
+          "hypotheses": 0,
+          "resolved": 0,
+          "uncertain": 0
+        },
+        {
+          "role": "IMA",
+          "wait": 8,
+          "hypotheses": 1,
+          "resolved": 0,
+          "uncertain": 1
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "markets": [
+        {
+          "symbol": "EURUSD",
+          "index": 99.4,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "XAUUSD",
+          "index": 100.1,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "BTCUSD",
+          "index": 100.8,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US30",
+          "index": 99.6,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US500",
+          "index": 100.3,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "NAS100",
+          "index": 99.1,
+          "change": -1.6,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "BRENT",
+          "index": 99.8,
+          "change": 0.3,
+          "status": "EXCLUDED"
+        },
+        {
+          "symbol": "WTI",
+          "index": 100.5,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "DXY",
+          "index": 99.3,
+          "change": -1.6,
+          "status": "REFERENCE"
+        }
+      ],
+      "roles": [
+        {
+          "role": "DaDa",
+          "wait": 8,
+          "hypotheses": 1,
+          "resolved": 0,
+          "uncertain": 1
+        },
+        {
+          "role": "PAMS",
+          "wait": 7,
+          "hypotheses": 2,
+          "resolved": 1,
+          "uncertain": 0
+        },
+        {
+          "role": "MSL",
+          "wait": 9,
+          "hypotheses": 0,
+          "resolved": 0,
+          "uncertain": 0
+        },
+        {
+          "role": "VRM",
+          "wait": 8,
+          "hypotheses": 1,
+          "resolved": 0,
+          "uncertain": 1
+        },
+        {
+          "role": "IMA",
+          "wait": 7,
+          "hypotheses": 2,
+          "resolved": 1,
+          "uncertain": 0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "markets": [
+        {
+          "symbol": "EURUSD",
+          "index": 99.7,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "XAUUSD",
+          "index": 100.4,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "BTCUSD",
+          "index": 99.2,
+          "change": -1.6,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US30",
+          "index": 99.9,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US500",
+          "index": 100.6,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "NAS100",
+          "index": 99.4,
+          "change": 0.3,
+          "status": "EXCLUDED"
+        },
+        {
+          "symbol": "BRENT",
+          "index": 100.1,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "WTI",
+          "index": 100.8,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "DXY",
+          "index": 99.6,
+          "change": 0.3,
+          "status": "REFERENCE"
+        }
+      ],
+      "roles": [
+        {
+          "role": "DaDa",
+          "wait": 7,
+          "hypotheses": 2,
+          "resolved": 1,
+          "uncertain": 0
+        },
+        {
+          "role": "PAMS",
+          "wait": 9,
+          "hypotheses": 0,
+          "resolved": 0,
+          "uncertain": 0
+        },
+        {
+          "role": "MSL",
+          "wait": 8,
+          "hypotheses": 1,
+          "resolved": 0,
+          "uncertain": 1
+        },
+        {
+          "role": "VRM",
+          "wait": 7,
+          "hypotheses": 2,
+          "resolved": 1,
+          "uncertain": 0
+        },
+        {
+          "role": "IMA",
+          "wait": 9,
+          "hypotheses": 0,
+          "resolved": 0,
+          "uncertain": 0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "markets": [
+        {
+          "symbol": "EURUSD",
+          "index": 100.0,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "XAUUSD",
+          "index": 100.7,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "BTCUSD",
+          "index": 99.5,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US30",
+          "index": 100.2,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "US500",
+          "index": 100.9,
+          "change": 0.3,
+          "status": "EXCLUDED"
+        },
+        {
+          "symbol": "NAS100",
+          "index": 99.7,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "BRENT",
+          "index": 100.4,
+          "change": 0.3,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "WTI",
+          "index": 99.2,
+          "change": -1.6,
+          "status": "REFERENCE"
+        },
+        {
+          "symbol": "DXY",
+          "index": 99.9,
+          "change": 0.3,
+          "status": "REFERENCE"
+        }
+      ],
+      "roles": [
+        {
+          "role": "DaDa",
+          "wait": 9,
+          "hypotheses": 0,
+          "resolved": 0,
+          "uncertain": 0
+        },
+        {
+          "role": "PAMS",
+          "wait": 8,
+          "hypotheses": 1,
+          "resolved": 0,
+          "uncertain": 1
+        },
+        {
+          "role": "MSL",
+          "wait": 7,
+          "hypotheses": 2,
+          "resolved": 1,
+          "uncertain": 0
+        },
+        {
+          "role": "VRM",
+          "wait": 9,
+          "hypotheses": 0,
+          "resolved": 0,
+          "uncertain": 0
+        },
+        {
+          "role": "IMA",
+          "wait": 8,
+          "hypotheses": 1,
+          "resolved": 0,
+          "uncertain": 1
+        }
+      ]
+    }
+  ]
+}
